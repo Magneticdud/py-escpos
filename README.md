@@ -1,0 +1,62 @@
+# ESC/POS Printer Test POC
+
+This is a Proof of Concept (POC) Python script to test a Chinese ESC/POS receipt printer (specifically compatible with Epson ESC/POS protocol).
+
+## Features
+
+The script `printer_test.py` performs the following tests:
+- **Text Printing:** Tests various alignments (left, center, right), text sizes (normal, double width/height), and styles (bold, underline, inverted).
+- **Barcodes:** Prints EAN13 and CODE39 barcodes.
+- **QR Codes:** Prints a standard QR code.
+- **Images:** Generates and prints a simple test image using Pillow.
+- **Hardware:** Tests the paper cut function.
+
+## Requirements
+
+- Python 3.x
+- Networked ESC/POS printer (default IP: `192.168.10.9`, Port: `9100`)
+
+## Installation
+
+1.  Clone the repository or download the files.
+2.  Install the required Python dependencies:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+## Usage
+
+### Run the Test
+
+To run the test with the default printer IP (`192.168.10.9`):
+
+```bash
+python printer_test.py
+```
+
+### Options
+
+-   **Specify IP Address:**
+    ```bash
+    python printer_test.py --ip 192.168.1.200
+    ```
+
+-   **Dummy Mode (No Printer Required):**
+    This mode is useful for verifying the script logic without a physical printer. It generates the commands but does not send them to a device.
+    ```bash
+    python printer_test.py --dummy
+    ```
+
+## Configuration
+
+The script is currently configured for a printer with the following specifications:
+-   **Paper Width:** 80mm
+-   **Printable Width:** 72mm (576 dots)
+-   **Resolution:** 203 DPI
+
+You can modify these settings in `printer_test.py` if your printer differs.
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPLv3). See the `LICENSE` file for details.
