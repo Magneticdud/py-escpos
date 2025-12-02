@@ -1,0 +1,128 @@
+import argparse
+import sys
+from escpos.printer import Network, Dummy
+from PIL import Image, ImageDraw
+
+def create_test_image():
+    """Creates a simple test image programmatically."""
+    img = Image.new('RGB', (200, 100), color = (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    d.text((10,10), "Hello World", fill=(0,0,0))
+    d.rectangle([50, 50, 150, 90], outline="black", width=3)
+    return img
+
+def run_test(ip_address, is_dummy=False):
+    print(f"Starting printer test. Target: {ip_address} (Dummy: {is_dummy})")
+    
+    try:
+        if is_dummy:
+            p = Dummy()
+        else:
+            # Standard port for raw printing is 9100
+            p = Network(ip_address, port=9100)
+
+        # Configure Profile based on user specs
+        # 80mm paper, 72mm printable, 203 DPI
+        # 72mm / 25.4 inch * 203 dpi = ~576 dots
+        # p.profile.media is a dictionary
+        p.profile.media['width']['pixels'] = 576
+        p.profile.media['width']['mm'] = 80
+        # p.profile.media.fmt_width = '80mm' # Some versions might use this
+
+        # 1. Text Tests
+        print("Testing Text...")
+        p.text("--- Text Test ---\n")
+        p.text("Hello World\n")
+        
+        p.set(align='left')
+        p.text("Left Align\n")
+        
+        p.set(align='center')
+        p.text("Center Align\n")
+        
+        p.set(align='right')
+        p.text("Right Align\n")
+        p.set(align='left') # Reset
+
+        p.text("\n--- Text Size & Style ---\n")
+        p.set(bold=True) # Bold
+        p.text("Bold Text\n")
+        p.set(bold=False)
+        
+        p.set(underline=1) # Underline
+        p.text("Underlined Text\n")
+        p.set(underline=0)
+        
+        p.set(width=2, height=2)
+        p.text("Double Size (Library)\n")
+        p.set(width=1, height=1) # Reset
+
+        # Debug Text Size
+        p.text("\n--- Debug Text Size ---\n")
+        
+        # Method 2: Raw GS ! (Select character size)
+        # 0x11 = Double Width (1) and Double Height (1)
+        p._raw(b'\x1d\x21\x11') 
+        p.text("Raw GS ! Double Size\n")
+        p._raw(b'\x1d\x21\x00') # Reset
+
+        # Method 3: Raw ESC ! (Select print mode)
+        # 0x30 = Double Width (Bit 5) and Double Height (Bit 4)
+        p._raw(b'\x1b\x21\x30')
+        p.text("Raw ESC ! Double Size\n")
+        p._raw(b'\x1b\x21\x00') # Reset
+
+        p.set(invert=True)
+        p.text("Inverted Text\n")
+        p.set(invert=False)
+
+        # 2. Barcode Tests
+        print("Testing Barcodes...")
+        p.text("\n--- Barcode Test ---\n")
+        # EAN13
+        p.text("EAN13:\n")
+        p.barcode('123456789012', 'EAN13', 64, 2, '', '')
+        
+        # CODE39
+        p.text("CODE39:\n")
+        p.barcode('TEST1234', 'CODE39', 64, 2, '', '')
+
+        # 3. QR Code Test
+        print("Testing QR Code...")
+        p.text("\n--- QR Code Test ---\n")
+        p.qr("https://www.google.com")
+
+        # 4. Image Test
+        print("Testing Image...")
+        p.text("\n--- Image Test ---\n")
+        img = create_test_image()
+        p.image(img)
+
+        # 5. Cut
+        print("Testing Cut...")
+        p.text("\nEnd of Test\n")
+        p.cut()
+
+        if is_dummy:
+            print("\n--- Dummy Output ---")
+            # Dummy driver stores output in _output list (bytes)
+            # We can print hex or try to decode what's printable
+            output_bytes = p.output
+            print(f"Generated {len(output_bytes)} bytes of commands.")
+            # print(output_bytes) # Uncomment to see raw bytes
+
+        print("Test completed successfully.")
+
+    except Exception as e:
+        print(f"Error during test: {e}")
+        import traceback
+        traceback.print_exc()
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Test ESC/POS Printer')
+    parser.add_argument('--ip', type=str, default='192.168.10.9', help='Printer IP address')
+    parser.add_argument('--dummy', action='store_true', help='Run in dummy mode (no physical printer)')
+    
+    args = parser.parse_args()
+    
+    run_test(args.ip, args.dummy)
