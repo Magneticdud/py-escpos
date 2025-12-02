@@ -57,6 +57,10 @@ The script is currently configured for a printer with the following specificatio
 
 You can modify these settings in `printer_test.py` if your printer differs.
 
+## Credits
+
+-   Test images (`bonk-bw.png`, `bonk-dither.png`, `bonk-rgb.png`) courtesy of [Spriters Resource](https://www.spriters-resource.com/custom_edited/bonkgenjincustoms/asset/488968/).
+
 ## License
 
 This project is licensed under the GNU General Public License v3.0 (GPLv3). See the `LICENSE` file for details.

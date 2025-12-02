@@ -92,11 +92,23 @@ def run_test(ip_address, is_dummy=False):
         p.text("\n--- QR Code Test ---\n")
         p.qr("https://www.google.com")
 
-        # 4. Image Test
-        print("Testing Image...")
-        p.text("\n--- Image Test ---\n")
-        img = create_test_image()
-        p.image(img)
+        # 4. Image Test (Comparison)
+        print("Testing Image Comparison...")
+        p.text("\n--- Image Comparison ---\n")
+        
+        images = ['bonk-bw.png', 'bonk-dither.png', 'bonk-rgb.png']
+        
+        for img_name in images:
+            try:
+                print(f"Printing {img_name}...")
+                p.text(f"Image: {img_name}\n")
+                # Load image
+                # impl='bitImageRaster' is often standard, but default should work.
+                # We rely on library to handle conversion.
+                p.image(img_name) 
+                p.text("\n")
+            except Exception as e:
+                print(f"Failed to print {img_name}: {e}")
 
         # 5. Cut
         print("Testing Cut...")
