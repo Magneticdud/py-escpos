@@ -1,6 +1,6 @@
 # ESC/POS Printer Test POC
 
-This is a Proof of Concept (POC) Python script to test a Chinese ESC/POS receipt printer (specifically compatible with Epson ESC/POS protocol).
+This is a Proof of Concept (POC) Python script to test a Chinese ESC/POS receipt printer (specifically the Xprinter XP-80T, which is supposedly compatible with the Epson ESC/POS protocol).
 
 ## Features
 
@@ -35,6 +35,8 @@ To run the test with the default printer IP (`192.168.10.9`):
 python printer_test.py
 ```
 
+To find the IP address of your printer, you can quickly tap three times on the "FEED" button on the printer, and it will print a receipt with the IP address and other information. If you have WeChat installed on your phone, you can also use it to scan the tencent-proprietary QR code variant on the receipt to set the IP address using that. Luckily my printer came with DHCP enabled, even though the Chinese user manual states otherwise.
+
 ### Options
 
 -   **Specify IP Address:**
@@ -64,3 +66,7 @@ You can modify these settings in `printer_test.py` if your printer differs.
 ## License
 
 This project is licensed under the GNU General Public License v3.0 (GPLv3). See the `LICENSE` file for details.
+
+## Sample Receipt
+
+![Sample receipt](scan.jpg)
