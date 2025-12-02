@@ -92,6 +92,44 @@ def run_test(ip_address, is_dummy=False):
         p.text("\n--- QR Code Test ---\n")
         p.qr("https://www.google.com")
 
+        # PDF417 via Raw Commands (Re-implemented with long string)
+        # Standard ESC/POS PDF417 sequence
+        try:
+            p.text("\nPDF417 (Raw - Long String):\n")
+            # 1. Set columns (0 = auto)
+            # GS ( k pL pH cn fn n
+            # pL=3, pH=0, cn=48, fn=65, n=0
+            p._raw(b'\x1d\x28\x6b\x03\x00\x30\x41\x00')
+            
+            # 2. Set number of rows (0 = auto)
+            # cn=48, fn=66, n=0
+            p._raw(b'\x1d\x28\x6b\x03\x00\x30\x42\x00')
+            
+            # 3. Set module width (2-8)
+            # cn=48, fn=67, n=3
+            p._raw(b'\x1d\x28\x6b\x03\x00\x30\x43\x03')
+            
+            # 4. Set error correction level (ratio)
+            # cn=48, fn=69, n=48 (Level 0) to 56 (Level 8). Let's use Level 1 (49)
+            p._raw(b'\x1d\x28\x6b\x04\x00\x30\x45\x31\x00') # Error correction
+            
+            # 5. Store data
+            # cn=48, fn=80, m=48, d1...dk
+            # Using a longer string as requested
+            data = b"PDF417 TEST DATA - This is a longer string to ensure the barcode is generated with sufficient size and complexity for testing purposes."
+            length = len(data) + 3 # m + data
+            pL = length % 256
+            pH = length // 256
+            p._raw(b'\x1d\x28\x6b' + bytes([pL, pH]) + b'\x30\x50\x30' + data)
+            
+            # 6. Print
+            # cn=48, fn=81, m=48
+            p._raw(b'\x1d\x28\x6b\x03\x00\x30\x51\x30')
+            p.text("\n")
+            
+        except Exception as e:
+            print(f"PDF417 Raw Error: {e}")
+
         # 4. Image Test (Comparison)
         print("Testing Image Comparison...")
         p.text("\n--- Image Comparison ---\n")
