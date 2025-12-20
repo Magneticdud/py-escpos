@@ -11,6 +11,8 @@ The script `printer_test.py` performs the following tests:
 - **Images:** Generates and prints a simple test image using Pillow.
 - **Image Printing Tool:** The script `print_image.py` allows printing any image file, automatically scaling it to the paper width.
 - **Hardware:** Tests the paper cut function.
+- **Graphical Tool:** The script `printer_gui.py` provides a desktop interface to print multiline text with custom sizing.
+
 
 ## Requirements
 
@@ -81,6 +83,19 @@ python print_image.py path/to/your/image.jpg
   ```bash
   python print_image.py path/to/image.jpg --dummy
   ```
+
+### Graphical Printing Tool
+
+Use `printer_gui.py` for a user-friendly interface to print custom text.
+
+```bash
+python printer_gui.py
+```
+
+#### Features:
+- **Multililne Text Input:** Type or paste your text directly.
+- **Double Size Line:** Specify which line should be printed larger (width and height).
+- **Interactive Configuration:** Set IP address and toggle Dummy Mode directly from the window.
 
 ## Configuration
 
