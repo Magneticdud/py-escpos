@@ -10,17 +10,34 @@ class PrinterGUI:
         self.root.geometry("500x600")
         self.root.configure(bg="#f0f0f0")
 
+        # Font Fallbacks
+        self.main_font = ("Segoe UI", 10)
+        self.header_font = ("Segoe UI", 16, "bold")
+        self.code_font = ("Consolas", 11)
+
+        # Basic platform detection for fonts
+        import platform
+        current_os = platform.system()
+        if current_os == "Darwin": # macOS
+            self.main_font = ("Helvetica Neue", 12)
+            self.header_font = ("Helvetica Neue", 18, "bold")
+            self.code_font = ("Menlo", 12)
+        elif current_os == "Linux":
+            self.main_font = ("DejaVu Sans", 10)
+            self.header_font = ("DejaVu Sans", 16, "bold")
+            self.code_font = ("DejaVu Sans Mono", 11)
+
         # Style Configuration
         self.style = ttk.Style()
-        self.style.configure("TButton", font=("Segoe UI", 10))
-        self.style.configure("TLabel", font=("Segoe UI", 10), background="#f0f0f0")
+        self.style.configure("TButton", font=self.main_font)
+        self.style.configure("TLabel", font=self.main_font, background="#f0f0f0")
         self.style.configure("TCheckbutton", background="#f0f0f0")
 
         self.setup_ui()
 
     def setup_ui(self):
         # Header
-        header = tk.Label(self.root, text="Thermal Printer Control", font=("Segoe UI", 16, "bold"), bg="#2c3e50", fg="white", pady=10)
+        header = tk.Label(self.root, text="Thermal Printer Control", font=self.header_font, bg="#2c3e50", fg="white", pady=10)
         header.pack(fill=tk.X)
 
         # Main Container
@@ -28,7 +45,7 @@ class PrinterGUI:
         container.pack(fill=tk.BOTH, expand=True)
 
         # Printer Settings
-        settings_frame = tk.LabelFrame(container, text=" Printer Settings ", padx=10, pady=10, bg="#f0f0f0", font=("Segoe UI", 10, "bold"))
+        settings_frame = tk.LabelFrame(container, text=" Printer Settings ", padx=10, pady=10, bg="#f0f0f0", font=self.main_font + ("bold",))
         settings_frame.pack(fill=tk.X, pady=(0, 15))
 
         tk.Label(settings_frame, text="IP Address:", bg="#f0f0f0").grid(row=0, column=0, sticky=tk.W)
@@ -43,8 +60,8 @@ class PrinterGUI:
         settings_frame.columnconfigure(1, weight=1)
 
         # Text Input
-        tk.Label(container, text="Text to Print (one line per row):", bg="#f0f0f0", font=("Segoe UI", 10, "bold")).pack(anchor=tk.W)
-        self.text_input = tk.Text(container, height=10, font=("Consolas", 11), undo=True)
+        tk.Label(container, text="Text to Print (one line per row):", bg="#f0f0f0", font=self.main_font + ("bold",)).pack(anchor=tk.W)
+        self.text_input = tk.Text(container, height=10, font=self.code_font, undo=True)
         self.text_input.pack(fill=tk.BOTH, expand=True, pady=(5, 15))
         self.text_input.insert("1.0", "LINE 1: Standard\nLINE 2: DOUBLE SIZE\nLINE 3: Standard")
 
@@ -64,7 +81,7 @@ class PrinterGUI:
         btn_frame.pack(fill=tk.X)
 
         self.print_btn = tk.Button(btn_frame, text="PRINT NOW", command=self.print_text, 
-                                   bg="#27ae60", fg="white", font=("Segoe UI", 12, "bold"), 
+                                   bg="#27ae60", fg="white", font=self.main_font + ("bold",), 
                                    padx=20, pady=10, cursor="hand2", relief=tk.FLAT)
         self.print_btn.pack(side=tk.RIGHT)
 
