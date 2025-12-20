@@ -9,6 +9,7 @@ The script `printer_test.py` performs the following tests:
 - **Barcodes:** Prints EAN13 and CODE39 barcodes.
 - **QR Codes:** Prints a standard QR code.
 - **Images:** Generates and prints a simple test image using Pillow.
+- **Image Printing Tool:** The script `print_image.py` allows printing any image file, automatically scaling it to the paper width.
 - **Hardware:** Tests the paper cut function.
 
 ## Requirements
@@ -49,6 +50,37 @@ To find the IP address of your printer, you can quickly tap three times on the "
     ```bash
     python printer_test.py --dummy
     ```
+
+### Image Printing Tool
+
+Use `print_image.py` to print a specific image file adapted to the printer's width.
+
+```bash
+python print_image.py path/to/your/image.jpg
+```
+
+#### Options
+
+- **Specify IP Address:**
+  ```bash
+  python print_image.py path/to/image.jpg --ip 192.168.1.200
+  ```
+
+- **Adjust Target Width (dots):**
+  Default is 576 dots (for 80mm paper).
+  ```bash
+  python print_image.py path/to/image.jpg --width 384
+  ```
+
+- **Disable Paper Cut:**
+  ```bash
+  python print_image.py path/to/image.jpg --no-cut
+  ```
+
+- **Dummy Mode:**
+  ```bash
+  python print_image.py path/to/image.jpg --dummy
+  ```
 
 ## Configuration
 
