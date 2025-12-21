@@ -106,6 +106,21 @@ The script is currently configured for a printer with the following specificatio
 
 You can modify these settings in `printer_test.py` if your printer differs.
 
+## Character Encoding & Accents
+
+If the printer does not correctly print accented characters (e.g., `àèéìòù`) or the Euro symbol (`€`), ensure you are using the correct code page.
+
+For the **Xprinter XP-80T**, tests show that:
+- **CP858 (Multilingual + Euro)** is the correct code page for both Italian accented characters and the Euro symbol.
+- It corresponds to **Page ID 19** on the physical printer.
+- To set this in your code (and ensuring Chinese mode is disabled):
+  ```python
+  p._raw(b'\x1c\x2e') # Disable Chinese mode
+  p.charcode('CP858')
+  ```
+
+You can use `debug_encoding.py` to verify other code pages if needed (the output will be long around one meter). For a complete list of standard Page IDs, see [pages.md](pages.md).
+
 ## Credits
 
 -   Test images (`bonk-bw.png`, `bonk-dither.png`, `bonk-rgb.png`) courtesy of [Spriters Resource](https://www.spriters-resource.com/custom_edited/bonkgenjincustoms/asset/488968/).
