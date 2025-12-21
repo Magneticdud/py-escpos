@@ -108,6 +108,12 @@ class PrinterGUI:
             else:
                 p = Network(ip, port=9100)
 
+            # 1. Disable Chinese mode (FS .)
+            p._raw(b'\x1c\x2e')
+
+            # 2. Set code page to CP858 (Page 19)
+            p.charcode('CP858')
+
             # Basic setup
             p.profile.media['width']['pixels'] = 576
             p.profile.media['width']['mm'] = 80

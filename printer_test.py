@@ -21,6 +21,13 @@ def run_test(ip_address, is_dummy=False):
             # Standard port for raw printing is 9100
             p = Network(ip_address, port=9100)
 
+        # 1. Disable Chinese mode to unlock extended characters (FS .)
+        p._raw(b'\x1c\x2e')
+
+        # 2. Set code page to CP858 (Page 19 on this printer)
+        # This page supports both Italian accents and the Euro symbol (0xD5)
+        p.charcode('CP858')
+
         # Configure Profile based on user specs
         # 80mm paper, 72mm printable, 203 DPI
         # 72mm / 25.4 inch * 203 dpi = ~576 dots
